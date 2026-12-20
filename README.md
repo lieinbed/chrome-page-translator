@@ -1,2 +1,17 @@
-# chrome-page-translator
-A Chrome extension for translating the current webpage and restoring the original text.
+# 网页翻译 Chrome 扩展
+
+点击工具栏中的扩展图标，选择目标语言后即可翻译当前网页。再次点击“恢复原文”可以还原页面文字。支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语、意大利语、葡萄牙语和俄语。
+
+## 本地安装
+
+1. 下载或克隆此仓库。
+2. 在 Chrome 地址栏打开 chrome://extensions。
+3. 打开右上角的“开发者模式”。
+4. 选择“加载已解压的扩展程序”，然后选中仓库文件夹。
+5. 打开网页，点击扩展图标并选择目标语言。
+
+## 隐私与翻译服务
+
+点击翻译后，当前网页中的文字会发送到 Google Translate 的 translate.googleapis.com 服务处理。本扩展不保存网页内容或翻译结果。请只在你接受 Google 处理页面文字的情况下翻译敏感页面。
+
+本扩展使用 Google Translate 的非正式接口。服务行为或可用性可能变化，翻译也可能因服务限流而部分失败。Chrome 内部页面和 Chrome 网上应用店页面不允许扩展注入脚本，因此无法翻译。
