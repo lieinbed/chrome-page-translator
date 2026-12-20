@@ -16,8 +16,15 @@
       <section id="ai-settings" class="settings" hidden>
         <label class="field-label" for="api-base-url">API 地址</label>
         <input id="api-base-url" type="url" autocomplete="url" placeholder="https://api.openai.com/v1">
+        <label class="field-label" for="api-protocol">API 协议</label>
+        <select id="api-protocol">
+          <option value="responses">Responses（流式）</option>
+          <option value="chat-completions">Chat Completions</option>
+        </select>
         <label class="field-label" for="model">模型</label>
         <input id="model" type="text" autocomplete="off" placeholder="gpt-4o-mini">
+        <label class="field-label" for="actor-authorization">调用方请求头（可选）</label>
+        <input id="actor-authorization" type="text" autocomplete="off" placeholder="x-openai-actor-authorization">
         <label class="field-label" for="api-key">API Key（本地保存）</label>
         <input id="api-key" type="password" autocomplete="off" placeholder="本地服务可留空">
         <button id="save-settings" class="secondary-button" type="button">保存 AI 设置</button>
