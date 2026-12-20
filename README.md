@@ -6,7 +6,7 @@
 
 默认使用 Google Translate。也可以在扩展弹窗的“翻译服务”中选择 AI（OpenAI 兼容接口），填写 API 地址、模型和 API Key，然后保存设置。API 地址填写服务的基础地址，例如 `https://api.openai.com/v1`。本地兼容服务可以使用 HTTP 地址，API Key 可留空。首次保存某个服务地址时，Chrome 会询问是否允许扩展访问该地址。
 
-AI 翻译通过 Chat Completions 接口请求 `/chat/completions`，例如 `https://api.openai.com/v1/chat/completions`。兼容服务需要支持 `model`、`messages` 和 `choices[0].message.content` 响应字段，并按请求指示返回带有文本编号和译文的 JSON。扩展会合并模型结果，并在接口失败时保留对应原文。
+AI 设置默认使用 Responses 流式接口并请求 `/responses`。也可以切换到 Chat Completions 协议，请求 `/chat/completions`。兼容服务需要按所选协议支持相应的 `model`、`input` 或 `messages` 请求字段，并返回带有文本编号和译文的 JSON。可选的调用方请求头会作为 `x-openai-actor-authorization` 发送。扩展会合并模型结果，并在接口失败时保留对应原文。
 
 ## 本地安装
 
