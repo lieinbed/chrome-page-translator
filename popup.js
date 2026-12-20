@@ -3,7 +3,9 @@ const languageSelect = document.querySelector("#target-language");
 const providerSelect = document.querySelector("#provider");
 const aiSettings = document.querySelector("#ai-settings");
 const apiBaseUrlInput = document.querySelector("#api-base-url");
+const apiProtocolSelect = document.querySelector("#api-protocol");
 const modelInput = document.querySelector("#model");
+const actorAuthorizationInput = document.querySelector("#actor-authorization");
 const apiKeyInput = document.querySelector("#api-key");
 const saveSettingsButton = document.querySelector("#save-settings");
 const statusText = document.querySelector("#status");
@@ -33,12 +35,16 @@ async function loadSettings() {
   const settings = await chrome.storage.local.get([
     "translationProvider",
     "aiApiBaseUrl",
+    "aiApiProtocol",
     "aiModel",
+    "aiActorAuthorization",
     "aiApiKey"
   ]);
   providerSelect.value = settings.translationProvider || "google";
   apiBaseUrlInput.value = settings.aiApiBaseUrl || "https://api.openai.com/v1";
+  apiProtocolSelect.value = settings.aiApiProtocol || "responses";
   modelInput.value = settings.aiModel || "gpt-4o-mini";
+  actorAuthorizationInput.value = settings.aiActorAuthorization || "";
   apiKeyInput.value = settings.aiApiKey || "";
   aiSettingsSaved = providerSelect.value === "openai-compatible";
   updateProviderFields();
@@ -111,7 +117,9 @@ saveSettingsButton.addEventListener("click", async () => {
     await chrome.storage.local.set({
       translationProvider: "openai-compatible",
       aiApiBaseUrl: normalizedBaseUrl,
+      aiApiProtocol: apiProtocolSelect.value,
       aiModel: model,
+      aiActorAuthorization: actorAuthorizationInput.value.trim(),
       aiApiKey: apiKeyInput.value.trim()
     });
     providerSelect.value = "openai-compatible";
