@@ -2,16 +2,22 @@
 
 点击工具栏中的扩展图标，选择目标语言后即可翻译当前网页。再次点击“恢复原文”可以还原页面文字。支持简体中文、繁体中文、英语、日语、韩语、西班牙语、法语、德语、意大利语、葡萄牙语和俄语。
 
+## 翻译服务
+
+默认使用 Google Translate。也可以在扩展弹窗的“翻译服务”中选择 AI（OpenAI 兼容接口），填写 API 地址、模型和 API Key，然后保存设置。API 地址填写服务的基础地址，例如 `https://api.openai.com/v1`。本地兼容服务可以使用 HTTP 地址，API Key 可留空。首次保存某个服务地址时，Chrome 会询问是否允许扩展访问该地址。
+
+AI 翻译通过 Chat Completions 接口请求 `/chat/completions`，例如 `https://api.openai.com/v1/chat/completions`。兼容服务需要支持 `model`、`messages` 和 `choices[0].message.content` 响应字段，并按请求指示返回带有文本编号和译文的 JSON。扩展会合并模型结果，并在接口失败时保留对应原文。
+
 ## 本地安装
 
 1. 下载或克隆此仓库。
-2. 在 Chrome 地址栏打开 chrome://extensions。
+2. 在 Chrome 地址栏打开 `chrome://extensions`。
 3. 打开右上角的“开发者模式”。
 4. 选择“加载已解压的扩展程序”，然后选中仓库文件夹。
 5. 打开网页，点击扩展图标并选择目标语言。
 
 ## 隐私与翻译服务
 
-点击翻译后，当前网页中的文字会发送到 Google Translate 的 translate.googleapis.com 服务处理。本扩展不保存网页内容或翻译结果。请只在你接受 Google 处理页面文字的情况下翻译敏感页面。
+翻译时，当前网页中选中的文字会发送到所选翻译服务处理。使用 Google 时，文字会发送到 `translate.googleapis.com`。使用 AI 时，文字会发送到你配置的 API 地址。AI API Key 保存在 Chrome 扩展的本地存储中，不会发送到网页内容脚本，但 Chrome 扩展本地存储不提供加密保护。请只翻译你允许相应服务处理的页面内容。
 
-本扩展使用 Google Translate 的非正式接口。服务行为或可用性可能变化，翻译也可能因服务限流而部分失败。Chrome 内部页面和 Chrome 网上应用店页面不允许扩展注入脚本，因此无法翻译。
+Google Translate 使用非正式接口，服务行为或可用性可能变化。Chrome 内部页面和 Chrome 网上应用店页面不允许扩展注入脚本，因此无法翻译。
