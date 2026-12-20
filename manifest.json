@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "网页翻译",
+  "version": "1.0.0",
+  "description": "翻译当前网页的文字，并可随时恢复原文。",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["https://translate.googleapis.com/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "网页翻译",
+    "default_popup": "popup.html"
+  }
+}
