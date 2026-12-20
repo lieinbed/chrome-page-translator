@@ -8,6 +8,20 @@
   </head>
   <body>
     <main class="panel">
+      <label class="field-label" for="provider">翻译服务</label>
+      <select id="provider" aria-label="翻译服务">
+        <option value="google">Google Translate</option>
+        <option value="openai-compatible">AI（OpenAI 兼容接口）</option>
+      </select>
+      <section id="ai-settings" class="settings" hidden>
+        <label class="field-label" for="api-base-url">API 地址</label>
+        <input id="api-base-url" type="url" autocomplete="url" placeholder="https://api.openai.com/v1">
+        <label class="field-label" for="model">模型</label>
+        <input id="model" type="text" autocomplete="off" placeholder="gpt-4o-mini">
+        <label class="field-label" for="api-key">API Key（本地保存）</label>
+        <input id="api-key" type="password" autocomplete="off" placeholder="本地服务可留空">
+        <button id="save-settings" class="secondary-button" type="button">保存 AI 设置</button>
+      </section>
       <label class="field-label" for="target-language">翻译成</label>
       <select id="target-language" aria-label="目标语言">
         <option value="zh-CN">中文（简体）</option>
