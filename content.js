@@ -112,6 +112,7 @@
 
     let succeeded = 0;
     let failed = 0;
+    let failureReason = "";
     response.results.forEach((result, index) => {
       if (result?.ok && typeof result.text === "string") {
         textNodes[index].nodeValue = result.text;
@@ -119,17 +120,24 @@
       } else {
         textNodes[index].nodeValue = sourceTexts[index];
         failed += 1;
+        if (!failureReason && typeof result?.error === "string") {
+          failureReason = result.error;
+        }
       }
     });
 
     translated = succeeded > 0;
     currentLanguage = translated ? targetLanguage : "";
-    return getStatus({
+    const extraStatus = {
       succeeded,
       failed,
       total: textNodes.length,
       truncated: textNodes.length === MAX_TEXT_NODES
-    });
+    };
+    if (!succeeded) {
+      extraStatus.error = failureReason || "翻译服务暂时不可用，请检查网络或服务设置。";
+    }
+    return getStatus(extraStatus);
   }
 
   chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
