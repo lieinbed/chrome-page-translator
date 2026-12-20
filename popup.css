@@ -6,7 +6,7 @@
 }
 
 body {
-  width: 300px;
+  width: 340px;
   margin: 0;
 }
 
@@ -22,7 +22,7 @@ body {
   font-weight: 600;
 }
 
-select, button {
+select, input, button {
   box-sizing: border-box;
   width: 100%;
   min-height: 38px;
@@ -30,7 +30,7 @@ select, button {
   font: inherit;
 }
 
-select {
+select, input {
   padding: 0 10px;
   border: 1px solid #cbd5e1;
   background: #fff;
@@ -47,6 +47,35 @@ button {
 
 button:hover:not(:disabled) {
   background: #1946b2;
+}
+
+.settings {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.settings[hidden] {
+  display: none;
+}
+
+input {
+  min-width: 0;
+  padding: 0 10px;
+}
+
+.secondary-button {
+  min-height: 34px;
+  background: #e5edff;
+  color: #1946b2;
+  font-size: 12px;
+}
+
+.secondary-button:hover:not(:disabled) {
+  background: #d6e2ff;
 }
 
 button:disabled {
