@@ -1,0 +1,63 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #172033;
+  background: #ffffff;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+}
+
+.panel {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+}
+
+.field-label {
+  color: #4a5568;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+select, button {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 38px;
+  border-radius: 8px;
+  font: inherit;
+}
+
+select {
+  padding: 0 10px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: inherit;
+}
+
+button {
+  border: 0;
+  background: #2458d3;
+  color: #fff;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #1946b2;
+}
+
+button:disabled {
+  background: #aab5c7;
+  cursor: default;
+}
+
+#status {
+  min-height: 18px;
+  margin: 0;
+  color: #5b6575;
+  font-size: 12px;
+  line-height: 1.5;
+}
