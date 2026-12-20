@@ -1,9 +1,16 @@
 const translateButton = document.querySelector("#translate-button");
 const languageSelect = document.querySelector("#target-language");
+const providerSelect = document.querySelector("#provider");
+const aiSettings = document.querySelector("#ai-settings");
+const apiBaseUrlInput = document.querySelector("#api-base-url");
+const modelInput = document.querySelector("#model");
+const apiKeyInput = document.querySelector("#api-key");
+const saveSettingsButton = document.querySelector("#save-settings");
 const statusText = document.querySelector("#status");
 
 let activeTabId;
 let pageStatus = { translated: false };
+let aiSettingsSaved = false;
 
 function showError(error) {
   const message = error instanceof Error ? error.message : String(error);
@@ -12,6 +19,29 @@ function showError(error) {
     return;
   }
   statusText.textContent = "无法连接此网页，请刷新页面后重试。";
+}
+
+function updateProviderFields() {
+  const usingAi = providerSelect.value === "openai-compatible";
+  aiSettings.hidden = !usingAi;
+  if (usingAi && !aiSettingsSaved && activeTabId !== undefined && !pageStatus.translated) {
+    statusText.textContent = "填写并保存 AI 设置后即可翻译。";
+  }
+}
+
+async function loadSettings() {
+  const settings = await chrome.storage.local.get([
+    "translationProvider",
+    "aiApiBaseUrl",
+    "aiModel",
+    "aiApiKey"
+  ]);
+  providerSelect.value = settings.translationProvider || "google";
+  apiBaseUrlInput.value = settings.aiApiBaseUrl || "https://api.openai.com/v1";
+  modelInput.value = settings.aiModel || "gpt-4o-mini";
+  apiKeyInput.value = settings.aiApiKey || "";
+  aiSettingsSaved = providerSelect.value === "openai-compatible";
+  updateProviderFields();
 }
 
 async function connectToPage() {
@@ -31,9 +61,77 @@ async function connectToPage() {
   statusText.textContent = pageStatus.translated
     ? "当前已翻译为" + pageStatus.languageName + "。"
     : "选择目标语言后翻译当前网页。";
+  updateProviderFields();
 }
 
+providerSelect.addEventListener("change", async () => {
+  if (providerSelect.value === "google") {
+    aiSettingsSaved = false;
+    await chrome.storage.local.set({ translationProvider: "google" });
+    statusText.textContent = "已切换到 Google Translate。";
+  } else {
+    aiSettingsSaved = false;
+  }
+  updateProviderFields();
+});
+
+saveSettingsButton.addEventListener("click", async () => {
+  const model = modelInput.value.trim();
+  let apiBaseUrl;
+  try {
+    apiBaseUrl = new URL(apiBaseUrlInput.value.trim());
+  } catch {
+    statusText.textContent = "请输入有效的 API 地址。";
+    return;
+  }
+
+  if (
+    !["https:", "http:"].includes(apiBaseUrl.protocol) ||
+    apiBaseUrl.username ||
+    apiBaseUrl.password ||
+    apiBaseUrl.search ||
+    apiBaseUrl.hash ||
+    !model
+  ) {
+    statusText.textContent = "请填写有效的 HTTP(S) API 地址和模型名称。";
+    return;
+  }
+
+  const normalizedBaseUrl = apiBaseUrl.href.replace(/\\/+$/, "");
+  const permissionGranted = await chrome.permissions.request({
+    origins: [apiBaseUrl.origin + "/*"]
+  });
+  if (!permissionGranted) {
+    statusText.textContent = "需要允许访问此 API 地址才能使用 AI 翻译。";
+    return;
+  }
+
+  saveSettingsButton.disabled = true;
+  try {
+    await chrome.storage.local.set({
+      translationProvider: "openai-compatible",
+      aiApiBaseUrl: normalizedBaseUrl,
+      aiModel: model,
+      aiApiKey: apiKeyInput.value.trim()
+    });
+    providerSelect.value = "openai-compatible";
+    apiBaseUrlInput.value = normalizedBaseUrl;
+    aiSettingsSaved = true;
+    statusText.textContent = "AI 设置已保存，可以翻译当前网页。";
+    updateProviderFields();
+    statusText.textContent = "AI 设置已保存，可以翻译当前网页。";
+  } catch {
+    statusText.textContent = "保存设置失败，请检查扩展存储权限。";
+  } finally {
+    saveSettingsButton.disabled = false;
+  }
+});
+
 translateButton.addEventListener("click", async () => {
+  if (!pageStatus.translated && providerSelect.value === "openai-compatible" && !aiSettingsSaved) {
+    statusText.textContent = "请先保存 AI 设置。";
+    return;
+  }
   translateButton.disabled = true;
   try {
     if (pageStatus.translated) {
@@ -62,4 +160,4 @@ translateButton.addEventListener("click", async () => {
   }
 });
 
-connectToPage().catch(showError);
+loadSettings().then(connectToPage).catch(showError);
