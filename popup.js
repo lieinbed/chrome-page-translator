@@ -97,7 +97,7 @@ saveSettingsButton.addEventListener("click", async () => {
     return;
   }
 
-  const normalizedBaseUrl = apiBaseUrl.href.replace(/\\/+$/, "");
+  const normalizedBaseUrl = apiBaseUrl.href.replace(/\/+$/, "");
   const permissionGranted = await chrome.permissions.request({
     origins: [apiBaseUrl.origin + "/*"]
   });
